@@ -1,0 +1,11 @@
+# Python 3.10 or newer
+jinja2
+jupyterlab
+matplotlib>=3.8
+numpy>=2.0
+pandas>=2.2
+scikit-learn>=1.5
+shap>=0.46
+tabpfn-client>=0.11
+torch>=2.4
+xgboost>=3.1
