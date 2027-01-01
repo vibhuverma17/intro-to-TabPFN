@@ -26,9 +26,15 @@ def rgb(code):
     return tuple(int(code[i : i + 2], 16) / 255 for i in (0, 2, 4))
 
 
-PAPER, CARD, LINE, WHITE = rgb("FDFCF8"), rgb("F3F1EA"), rgb("CFCBC0"), (1, 1, 1)
-RED, NAVY, INK, GRAY = rgb("B31B1B"), rgb("1B1464"), rgb("1A1A1A"), rgb("55534E")
-BLUSH, LAVENDER, LILAC = rgb("F7E9E7"), rgb("EBEAF5"), rgb("A9A5CF")
+PAPER, CARD, LINE, WHITE = rgb("FDFCF8"), rgb("F6F4EE"), rgb("DDD9CF"), (1, 1, 1)
+RED, NAVY, INK, GRAY = rgb("99605C"), rgb("51607F"), rgb("2B2B2B"), rgb("66635C")      # text, lines and small marks
+ROSE, SKY, BLUSH, LAVENDER = rgb("F3E0DC"), rgb("DFE6F0"), rgb("FBF3F1"), rgb("EFF2F8")      # large areas
+ROSE_MARK, SKY_MARK, LILAC = rgb("E2BDB7"), rgb("B9C6DB"), rgb("C6CCDB")      # bars and blocks
+
+
+def pale(color):
+    """The pastel used to fill an area that goes with a line color."""
+    return {RED: ROSE, NAVY: SKY, INK: LINE}.get(color, color)
 
 REGULAR, BOLD, TITLE, MONO = "F5", "F8", "F4", "F12"      # the names of the fonts inside fonts.pdf
 
@@ -198,13 +204,13 @@ class Slide:
         self.rect(96, y0, 99, y1, RED)
         self.lines(117, (y0 + y1) / 2 + 8 - (len(lines) - 1) * 16, lines, step=32)
 
-    def table(self, x, y, columns, rows, row_height=42, head_height=40, size=21, mark=(), head_color=RED):
+    def table(self, x, y, columns, rows, row_height=42, head_height=40, size=21, mark=(), head_color=ROSE):
         """`columns` holds (title, width). `mark` lists the rows to shade."""
         full = sum(width for _, width in columns)
         self.rect(x, y, x + full, y + head_height, head_color)
         left = x
         for title, width in columns:
-            self.text(left + 12, y + head_height / 2 + 7, title, size - 1, BOLD, WHITE)
+            self.text(left + 12, y + head_height / 2 + 7, title, size - 1, BOLD)
             left += width
         for r, row in enumerate(rows):
             top, left = y + head_height + r * row_height, x
@@ -220,17 +226,17 @@ class Slide:
         for i, (name, share) in enumerate(values):
             top = y + step * i
             self.text(x, top + 21, name, size)
-            self.rect(x + 40, top, x + 40 + width * share, top + 28, RED if name == "Yes" else LINE)
+            self.rect(x + 40, top, x + 40 + width * share, top + 28, ROSE_MARK if name == "Yes" else LINE)
             self.text(x + 46 + width * share, top + 21, f"{share:.0%}", size, BOLD)
 
     def chip(self, x, y, seed, pale=False, count=4, width=13, height=18):
         """A short list of numbers, drawn as shaded squares."""
         random.seed(seed)
         for k in range(count):
-            shade = (0.12 + random.random() * 0.7) * (0.3 if pale else 1)
+            shade = (0.12 + random.random() * 0.6) * (0.3 if pale else 0.8)
             left = x + k * (width + 2)
             self.rect(left, y, left + width, y + height, tuple(1 - (1 - value) * shade for value in NAVY))
 
-    def pill(self, x, y, width, text, fill, color=WHITE):
+    def pill(self, x, y, width, text, fill, color=INK):
         self.rect(x, y, x + width, y + 40, fill)
         self.text(x + width / 2, y + 27, text, 20.5, BOLD, color, "c")

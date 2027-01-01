@@ -4,7 +4,7 @@ Slides and notebooks on TabPFN, a pretrained model for tables: how it works, how
 
 **Slides:** [docs/tabpfn_intro_slides.pdf](docs/tabpfn_intro_slides.pdf)
 
-A 25-slide lesson in three parts: how it works, using it, and its history and what is next. Five appendix slides hold the details. Each slide links to the code behind it, in the top right corner.
+A 20-slide lesson in three parts: how it works, using it, and its history and what is next. Five appendix slides hold the details. Each slide links to the code behind it, in the top right corner.
 
 ## Setup
 
