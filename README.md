@@ -51,7 +51,6 @@ notebooks/            the notebooks
 notebooks/helpers/    shared code: data, client, xgb, plots, explain, speed, tiny
 notebooks/images/     diagrams for 4_build_tiny_tabpfn
 docs/                 the slides
-docs/slides/          the script that draws them
 ```
 
 ## Sources
